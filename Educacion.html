@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AquaCheck | Base de Conocimiento</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tipografías Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Profesionales (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="Educacion.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div>
+        <div class="brand">
+            <img src="Logo.png" alt="Logo AquaCheck" class="brand-logo-img">
+            <h2>AQUA CHECK</h2>
+            <span>Plataforma Analítica</span>
+        </div>
+
+        <nav class="nav-menu">
+            <span class="menu-label">Navegación Principal</span>
+            
+            <a href="inicio.html" class="menu-link">
+                <i class="ph ph-squares-four"></i> Panel Principal
+            </a>
+            <a href="mapa.html" class="menu-link">
+                <i class="ph ph-map-trifold"></i> Monitoreo Satelital
+            </a>
+            <a href="Tendencias.html" class="menu-link">
+                <i class="ph ph-chart-line-up"></i> Analítica y Métricas
+            </a>
+            <a href="Notificaciones.html" class="menu-link">
+                <i class="ph ph-bell-ringing"></i> Centro de Alertas
+            </a>
+            <a href="Educacion.html" class="menu-link active">
+                <i class="ph ph-books"></i> Base de Conocimiento
+            </a>
+            
+            <span class="menu-label" style="margin-top: 15px;">Smart Data</span>
+            <a href="IA.html" class="menu-link highlight">
+                <i class="ph ph-cpu"></i> Motor Predictivo IA
+            </a>
+        </nav>
+    </div>
+
+    <div class="nav-menu">
+        <span class="menu-label">Cuenta</span>
+        <a href="Perfil.html" class="menu-link">
+            <i class="ph ph-identification-badge"></i> Gestión de Identidad
+        </a>
+        <a href="Configuraciones.html" class="menu-link">
+            <i class="ph ph-sliders-horizontal"></i> Preferencias del Sistema
+        </a>
+        <a href="Loguin.html" class="menu-link logout">
+            <i class="ph ph-sign-out"></i> Finalizar Sesión
+        </a>
+    </div>
+</aside>
+
+<main class="content">
+
+    <header class="header">
+        <div class="header-titles">
+            <h1>Base de Conocimiento</h1>
+            <p>Documentación técnica e interpretación de parámetros hidrológicos.</p>
+        </div>
+        <div class="search-bar">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar manuales, métricas o guías...">
+        </div>
+    </header>
+
+    <section class="banner glass-effect">
+        <div class="banner-content">
+            <span class="badge">Módulo Educativo</span>
+            <h2>Estándares de Calidad Hídrica</h2>
+            <p>Conoce la fundamentación científica detrás de los indicadores clave monitorizados por nuestros sensores para garantizar un consumo 100% seguro.</p>
+        </div>
+        <div class="banner-visual">
+            <i class="ph ph-flask banner-icon"></i>
+        </div>
+    </section>
+
+    <section class="summary">
+        <div class="card">
+            <div class="card-info">
+                <h4>Parámetros Óptimos</h4>
+                <span class="c-green">03</span>
+            </div>
+            <div class="card-icon bg-green"><i class="ph ph-check-circle"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Requieren Atención</h4>
+                <span class="c-orange">00</span>
+            </div>
+            <div class="card-icon bg-orange"><i class="ph ph-warning-circle"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Total Monitoreados</h4>
+                <span class="c-blue">03</span>
+            </div>
+            <div class="card-icon bg-blue"><i class="ph ph-microscope"></i></div>
+        </div>
+    </section>
+
+    <!-- Grid de Parámetros Educativos -->
+    <section class="params-grid">
+        
+        <!-- Tarjeta pH -->
+        <div class="box param-card">
+            <div class="param-header">
+                <h3><i class="ph ph-thermometer-hot c-primary"></i> Potencial de Hidrógeno (pH)</h3>
+                <span class="status-badge bg-green c-green">Óptimo</span>
+            </div>
+            <p class="param-desc">Mide la concentración de iones de hidrógeno, indicando el nivel de acidez o alcalinidad del fluido.</p>
+            
+            <div class="param-metric">
+                <span class="metric-value">7.2</span>
+                <span class="metric-unit">pH</span>
+                <span class="metric-label">Promedio de Red</span>
+            </div>
+
+            <div class="param-progress">
+                <div class="bar-bg"><div class="bar-fill fill-green glow-green" style="width: 60%;"></div></div>
+                <div class="bar-labels"><span>0 (Ácido)</span><span>14 (Alcalino)</span></div>
+            </div>
+
+            <ul class="param-list">
+                <li><i class="ph ph-info"></i> Un pH bajo (ácido) corroe infraestructuras y tuberías.</li>
+                <li><i class="ph ph-info"></i> Un pH alto (alcalino) altera el sabor y reduce eficacia del cloro.</li>
+            </ul>
+
+            <div class="param-tip">
+                <i class="ph ph-lightbulb"></i>
+                <p><strong>Dato Técnico:</strong> El rango ideal para consumo humano según la OMS está entre 6.5 y 8.5.</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta Cloro -->
+        <div class="box param-card">
+            <div class="param-header">
+                <h3><i class="ph ph-drop c-primary"></i> Cloro Residual Libre</h3>
+                <span class="status-badge bg-green c-green">Óptimo</span>
+            </div>
+            <p class="param-desc">Agente químico oxidante utilizado universalmente para la desinfección microbiológica de la red.</p>
+            
+            <div class="param-metric">
+                <span class="metric-value">0.9</span>
+                <span class="metric-unit">mg/L</span>
+                <span class="metric-label">Promedio de Red</span>
+            </div>
+
+            <div class="param-progress">
+                <div class="bar-bg"><div class="bar-fill fill-green glow-green" style="width: 40%;"></div></div>
+                <div class="bar-labels"><span>0.0 mg/L</span><span>2.0 mg/L (Max)</span></div>
+            </div>
+
+            <ul class="param-list">
+                <li><i class="ph ph-info"></i> Niveles bajos permiten proliferación de patógenos bacterianos.</li>
+                <li><i class="ph ph-info"></i> Exceso genera rechazo organoléptico (olor/sabor fuerte).</li>
+            </ul>
+
+            <div class="param-tip">
+                <i class="ph ph-wind"></i>
+                <p><strong>Procedimiento Casero:</strong> Dejar reposar el agua en un recipiente abierto evapora el cloro residual natural.</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta Turbidez -->
+        <div class="box param-card">
+            <div class="param-header">
+                <h3><i class="ph ph-waves c-primary"></i> Turbidez (NTU)</h3>
+                <span class="status-badge bg-green c-green">Óptimo</span>
+            </div>
+            <p class="param-desc">Medida óptica de la dispersión de luz provocada por partículas suspendidas (arcilla, limo, materia orgánica).</p>
+            
+            <div class="param-metric">
+                <span class="metric-value">1.5</span>
+                <span class="metric-unit">NTU</span>
+                <span class="metric-label">Promedio de Red</span>
+            </div>
+
+            <div class="param-progress">
+                <div class="bar-bg"><div class="bar-fill fill-green glow-green" style="width: 30%;"></div></div>
+                <div class="bar-labels"><span>0 NTU</span><span>5 NTU (Límite)</span></div>
+            </div>
+
+            <ul class="param-list">
+                <li><i class="ph ph-info"></i> Baja turbidez garantiza transparencia cristalina.</li>
+                <li><i class="ph ph-info"></i> Alta turbidez indica posibles fracturas en la tubería o arrastre.</li>
+            </ul>
+
+            <div class="param-tip">
+                <i class="ph ph-funnel"></i>
+                <p><strong>Solución Física:</strong> Filtros de sedimentos (carbón activado) son efectivos para mitigar altos niveles de NTU.</p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

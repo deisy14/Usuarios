@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AquaCheck | Centro de Alertas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tipografías Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Profesionales (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="Notificaciones.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div>
+        <div class="brand">
+            <img src="Logo.png" alt="Logo AquaCheck" class="brand-logo-img">
+            <h2>AQUA CHECK</h2>
+            <span>Plataforma Analítica</span>
+        </div>
+
+        <nav class="nav-menu">
+            <span class="menu-label">Navegación Principal</span>
+            
+            <a href="inicio.html" class="menu-link">
+                <i class="ph ph-squares-four"></i> Panel Principal
+            </a>
+            <a href="mapa.html" class="menu-link">
+                <i class="ph ph-map-trifold"></i> Monitoreo Satelital
+            </a>
+            <a href="Tendencias.html" class="menu-link">
+                <i class="ph ph-chart-line-up"></i> Analítica y Métricas
+            </a>
+            <a href="Notificaciones.html" class="menu-link active">
+                <i class="ph ph-bell-ringing"></i> Centro de Alertas
+            </a>
+            <a href="Educacion.html" class="menu-link">
+                <i class="ph ph-books"></i> Base de Conocimiento
+            </a>
+            
+            <span class="menu-label" style="margin-top: 15px;">Smart Data</span>
+            <a href="IA.html" class="menu-link highlight">
+                <i class="ph ph-cpu"></i> Motor Predictivo IA
+            </a>
+        </nav>
+    </div>
+
+    <div class="nav-menu">
+        <span class="menu-label">Cuenta</span>
+        <a href="Perfil.html" class="menu-link">
+            <i class="ph ph-identification-badge"></i> Gestión de Identidad
+        </a>
+        <a href="Configuraciones.html" class="menu-link">
+            <i class="ph ph-sliders-horizontal"></i> Preferencias del Sistema
+        </a>
+        <a href="Loguin.html" class="menu-link logout">
+            <i class="ph ph-sign-out"></i> Finalizar Sesión
+        </a>
+    </div>
+</aside>
+
+<main class="content">
+
+    <header class="header">
+        <div class="header-titles">
+            <h1>Centro de Alertas</h1>
+            <p>Registro de eventos, telemetría y notificaciones del sistema en tiempo real.</p>
+        </div>
+        <div class="search-bar">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar por nodo, cuadrante o tipo de evento...">
+        </div>
+    </header>
+
+    <section class="banner glass-effect">
+        <div class="banner-content">
+            <span class="badge"><i class="ph ph-shield-warning"></i> Estado del Sistema</span>
+            <h2>Bandeja de Eventos</h2>
+            <p>Tienes <strong>2 eventos críticos</strong> pendientes de revisión. El motor de monitoreo ha clasificado los incidentes por nivel de severidad para facilitar la intervención.</p>
+        </div>
+        <div class="banner-visual">
+            <i class="ph ph-bell banner-icon"></i>
+        </div>
+    </section>
+
+    <!-- Controles de Bandeja -->
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab active">Todos los Eventos</button>
+            <button class="tab">No Leídos (3)</button>
+            <button class="tab">Críticos</button>
+            <button class="tab">Resoluciones</button>
+        </div>
+        <button class="btn btn-outline btn-small"><i class="ph ph-checks"></i> Marcar todos como leídos</button>
+    </div>
+
+    <!-- Lista de Notificaciones -->
+    <div class="notifications-list">
+
+        <!-- Alerta Advertencia -->
+        <div class="notification-card warning unread">
+            <div class="noti-icon-wrapper bg-orange">
+                <i class="ph ph-warning c-orange"></i>
+            </div>
+            <div class="noti-content">
+                <div class="noti-header">
+                    <h3>Popayán – Centro Histórico (Nodo #POP-01)</h3>
+                    <span class="noti-time"><i class="ph ph-clock"></i> Hace 15 min</span>
+                </div>
+                <p>El sensor detecta un déficit sostenido en el nivel de cloro residual. Se recomienda iniciar protocolo de inspección en el sector.</p>
+            </div>
+            <div class="noti-action">
+                <span class="status-badge bg-orange c-orange">Advertencia</span>
+                <button class="icon-btn"><i class="ph ph-dots-three-vertical"></i></button>
+            </div>
+        </div>
+
+        <!-- Alerta Crítica -->
+        <div class="notification-card critical unread">
+            <div class="noti-icon-wrapper bg-red">
+                <i class="ph ph-warning-octagon c-red"></i>
+            </div>
+            <div class="noti-content">
+                <div class="noti-header">
+                    <h3>Popayán – La Esmeralda (Nodo #POP-02)</h3>
+                    <span class="noti-time"><i class="ph ph-clock"></i> Hace 1 hora</span>
+                </div>
+                <p>Ruptura de umbral operativo. Turbidez elevada (> 5.0 NTU). <strong>El flujo hidrológico en este sector ha sido marcado como NO POTABLE.</strong></p>
+            </div>
+            <div class="noti-action">
+                <span class="status-badge bg-red c-red">Riesgo Crítico</span>
+                <button class="icon-btn"><i class="ph ph-dots-three-vertical"></i></button>
+            </div>
+        </div>
+
+        <!-- Alerta Información/Resolución -->
+        <div class="notification-card success">
+            <div class="noti-icon-wrapper bg-green">
+                <i class="ph ph-check-circle c-green"></i>
+            </div>
+            <div class="noti-content">
+                <div class="noti-header">
+                    <h3>Popayán – Bello Horizonte (Nodo #POP-03)</h3>
+                    <span class="noti-time"><i class="ph ph-clock"></i> Ayer, 10:00 AM</span>
+                </div>
+                <p>Incidente resuelto. La calidad del agua ha sido estabilizada y los parámetros físico-químicos han retornado a la línea base óptima.</p>
+            </div>
+            <div class="noti-action">
+                <span class="status-badge bg-green c-green">Resolución</span>
+                <button class="icon-btn"><i class="ph ph-dots-three-vertical"></i></button>
+            </div>
+        </div>
+
+        <!-- Alerta Advertencia -->
+        <div class="notification-card warning">
+            <div class="noti-icon-wrapper bg-orange">
+                <i class="ph ph-warning c-orange"></i>
+            </div>
+            <div class="noti-content">
+                <div class="noti-header">
+                    <h3>Popayán – El Cadillal (Nodo #POP-04)</h3>
+                    <span class="noti-time"><i class="ph ph-clock"></i> 12 Oct, 18:45</span>
+                </div>
+                <p>Oscilación anómala detectada: pH ligeramente ácido (6.3). El sistema de inteligencia artificial sugiere revisión preventiva.</p>
+            </div>
+            <div class="noti-action">
+                <span class="status-badge bg-orange c-orange">Advertencia</span>
+                <button class="icon-btn"><i class="ph ph-dots-three-vertical"></i></button>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

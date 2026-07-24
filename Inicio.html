@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AquaCheck | Panel Principal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tipografías Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="Inicio.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div>
+        <div class="brand">
+            <img src="Logo.png" alt="Logo" class="brand-logo-img" onerror="this.style.display='none'">
+
+            <h2>AQUA CHECK</h2>
+            <span>Plataforma Analítica</span>
+        </div>
+
+        <nav class="nav-menu">
+            <span class="menu-label" style="margin-top: 30px;">Navegación Principal</span>
+            
+            <a href="inicio.html" class="menu-link active">
+                <i class="ph ph-squares-four"></i> Panel Principal
+            </a>
+            <a href="mapa.html" class="menu-link">
+                <i class="ph ph-map-trifold"></i> Monitoreo Satelital
+            </a>
+            <a href="Tendencias.html" class="menu-link">
+                <i class="ph ph-chart-line-up"></i> Analítica y Métricas
+            </a>
+            <a href="Notificaciones.html" class="menu-link">
+                <i class="ph ph-bell-ringing"></i> Centro de Alertas
+            </a>
+            <a href="Educacion.html" class="menu-link">
+                <i class="ph ph-books"></i> Base de Conocimiento
+            </a>
+            <a href="#" class="menu-link">
+            <i class="ph ph-users-three"></i> Comunidad
+            </a>
+            
+            <span class="menu-label" style="margin-top: 50px;">Smart Data</span>
+            <a href="IA.html" class="menu-link highlight">
+                <i class="ph ph-cpu"></i> Motor Predictivo IA
+            </a>
+        </nav>
+    </div>
+
+    <div class="nav-menu">
+        <span class="menu-label">Cuenta</span>
+        <!-- Se eliminó Gestión de Identidad -->
+        <a href="Configuraciones.html" class="menu-link">
+            <i class="ph ph-sliders-horizontal"></i> Preferencias del Sistema
+        </a>
+        <a href="Loguin.html" class="menu-link logout">
+            <i class="ph ph-sign-out"></i> Finalizar Sesión
+        </a>
+    </div>
+</aside>
+
+<main class="content">
+
+    <!-- ==========================================
+         NUEVO HEADER (Bienvenida + Buscador + Perfil)
+         ========================================== -->
+    <header class="header fade-in-up">
+        <div class="header-titles">
+            <h1>¡Bienvenida, Deisy!</h1>
+            <p>Monitoreo geoespacial de calidad hídrica en tiempo real.</p>
+        </div>
+
+        <div class="header-actions">
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Buscar coordenadas, métricas o regiones...">
+            </div>
+            
+            <button class="icon-btn relative" title="Notificaciones">
+                <i class="ph ph-bell"></i>
+                <span class="badge-red pulse-anim">3</span>
+            </button>
+
+            <div class="profile-avatar">
+                <img src="https://ui-avatars.com/api/?name=Deisy&background=0ea5e9&color=fff" alt="Perfil">
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         NUEVO BANNER (Imagen de fondo + Tarjeta Flotante)
+         ========================================== -->
+    <section class="image-banner fade-in-up delay-1">
+        <div class="banner-overlay"></div>
+        
+        <div class="banner-content">
+            <span class="status-pill"><span class="dot-green pulse"></span> Estado de la Red: En Línea</span>
+            <h2>Visión General del Ecosistema</h2>
+            <p>Los sensores indican estabilidad en la mayoría de los nodos. Revisa el centro de alertas para desviaciones menores detectadas en las últimas 24 horas.</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         RESTO DEL CONTENIDO INTACTO
+         ========================================== -->
+    <section class="summary fade-in-up delay-2">
+        <div class="card">
+            <div class="card-info">
+                <h4>Nodos Seguros</h4>
+                <span class="c-green">142</span>
+            </div>
+            <div class="card-icon bg-green"><i class="ph ph-shield-check"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Advertencias (Nivel 1)</h4>
+                <span class="c-orange">12</span>
+            </div>
+            <div class="card-icon bg-orange"><i class="ph ph-warning"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Riesgo Crítico</h4>
+                <span class="c-red">03</span>
+            </div>
+            <div class="card-icon bg-red"><i class="ph ph-warning-octagon"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Actualizaciones</h4>
+                <span class="c-blue">08</span>
+            </div>
+            <div class="card-icon bg-blue"><i class="ph ph-arrows-clockwise"></i></div>
+        </div>
+    </section>
+
+    <section class="grid-2 fade-in-up delay-3">
+        <div class="box">
+            <div class="box-header">
+                <h3><i class="ph ph-broadcast c-red"></i> Alertas Críticas (Tiempo Real)</h3>
+                <span class="live-indicator"></span>
+            </div>
+            
+            <div class="alert critical">
+                <div class="alert-icon"><i class="ph ph-siren"></i></div>
+                <div class="alert-text">
+                    <strong>Cuadrante 4 - Popayán (Bello Horizonte)</strong>
+                    <p>Índice de turbidez excede el umbral seguro. (NTU > 5.0)</p>
+                    <span class="time">Hace 2 min</span>
+                </div>
+            </div>
+
+            <div class="alert warning">
+                <div class="alert-icon"><i class="ph ph-warning-circle"></i></div>
+                <div class="alert-text">
+                    <strong>Cuadrante 9 - Popayán (Esmeralda)</strong>
+                    <p>Déficit de cloro residual detectado.</p>
+                    <span class="time">Hace 45 min</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary">Acceder al registro de eventos</button>
+        </div>
+
+        <div class="box">
+            <h3><i class="ph ph-crosshair c-blue"></i> Mapeo de Nodos Cercanos</h3>
+            
+            <div class="zone">
+                <div class="zone-labels"><span>Popayán - Centro (Sensor #A1)</span> <span>95%</span></div>
+                <div class="bar-bg"><div class="bar-fill fill-green glow-green" style="width:95%"></div></div>
+            </div>
+            <div class="zone">
+                <div class="zone-labels"><span>Popayán - La Pamba (Sensor #B2)</span> <span>90%</span></div>
+                <div class="bar-bg"><div class="bar-fill fill-green glow-green" style="width:90%"></div></div>
+            </div>
+            <div class="zone">
+                <div class="zone-labels"><span>Popayán - Empedrado (Sensor #C3)</span> <span>65%</span></div>
+                <div class="bar-bg"><div class="bar-fill fill-orange glow-orange" style="width:65%"></div></div>
+            </div>
+            <div class="zone">
+                <div class="zone-labels"><span>Popayán - Vda. Del Sur (Sensor #D4)</span> <span>92%</span></div>
+                <div class="bar-bg"><div class="bar-fill fill-green glow-green" style="width:92%"></div></div>
+            </div>
+
+            <button class="btn btn-outline">Desplegar geometría espacial</button>
+        </div>
+    </section>
+
+    <section class="box verification-protocol fade-in-up delay-4">
+        <div class="box-header">
+            <h3><i class="ph ph-flask c-warning"></i> Protocolo de Verificación Manual</h3>
+            <span class="badge-warning">Revisión Preventiva</span>
+        </div>
+        
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="ph ph-drop-half-bottom"></i></div>
+                <div class="tip-content">
+                    <strong>Análisis de Transparencia</strong>
+                    <p>El fluido debe ser 100% cristalino. Presencia de partículas o coloración indica alta turbidez (NTU elevado).</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="ph ph-wind"></i></div>
+                <div class="tip-content">
+                    <strong>Evaluación Olfativa</strong>
+                    <p>Ausencia total de olores. Aromas a cloro excesivo, azufre o estancamiento requieren reporte inmediato al sistema.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon"><i class="ph ph-test-tube"></i></div>
+                <div class="tip-content">
+                    <strong>Muestreo Periódico</strong>
+                    <p>Ejecutar test de reactivos químicos cada 180 días en nodos locales no conectados a la red de sensores principales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid-2 fade-in-up delay-5">
+        <div class="box">
+            <h3><i class="ph ph-trend-up" style="color: var(--success)"></i> Optimización de Métrica Semanal</h3>
+            <div class="trend positive">
+                <div class="trend-name"><i class="ph ph-caret-up"></i> Sector Norte - Variante</div>
+                <strong class="badge-trend">+15.2%</strong>
+            </div>
+            <div class="trend positive">
+                <div class="trend-name"><i class="ph ph-caret-up"></i> Sector Centro - Histórico</div>
+                <strong class="badge-trend">+11.8%</strong>
+            </div>
+            <div class="trend positive">
+                <div class="trend-name"><i class="ph ph-caret-up"></i> Sector Sur - Variante</div>
+                <strong class="badge-trend">+9.4%</strong>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3><i class="ph ph-trend-down" style="color: var(--danger)"></i> Degradación de Métrica Semanal</h3>
+            <div class="trend negative">
+                <div class="trend-name"><i class="ph ph-caret-down"></i> Sector Occidente - Salida al Huila</div>
+                <strong class="badge-trend neg">-14.1%</strong>
+            </div>
+            <div class="trend negative">
+                <div class="trend-name"><i class="ph ph-caret-down"></i> Sector Sur - Salida a Pasto</div>
+                <strong class="badge-trend neg">-9.7%</strong>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Script para animar las barras de progreso -->
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.bar-fill').forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => { bar.style.width = width; }, 100);
+        });
+    }, 500);
+</script>
+
+</body>
+</html>

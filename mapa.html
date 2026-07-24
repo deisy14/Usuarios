@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AquaCheck | Monitoreo Geoespacial</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tipografías Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Profesionales (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Leaflet JS y CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div>
+        <div class="brand">
+            <img src="Logo.png" alt="Logo AquaCheck" class="brand-logo-img">
+            <h2>AQUA CHECK</h2>
+            <span>Plataforma Analítica</span>
+        </div>
+
+        <nav class="nav-menu">
+            <span class="menu-label">Navegación Principal</span>
+            
+            <a href="inicio.html" class="menu-link">
+                <i class="ph ph-squares-four"></i> Panel Principal
+            </a>
+            <a href="mapa.html" class="menu-link active">
+                <i class="ph ph-map-trifold"></i> Monitoreo Satelital
+            </a>
+            <a href="Tendencias.html" class="menu-link">
+                <i class="ph ph-chart-line-up"></i> Analítica y Métricas
+            </a>
+            <a href="Notificaciones.html" class="menu-link">
+                <i class="ph ph-bell-ringing"></i> Centro de Alertas
+            </a>
+            <a href="Educacion.html" class="menu-link">
+                <i class="ph ph-books"></i> Base de Conocimiento
+            </a>
+            
+            <span class="menu-label" style="margin-top: 15px;">Smart Data</span>
+            <a href="IA.html" class="menu-link highlight">
+                <i class="ph ph-cpu"></i> Motor Predictivo IA
+            </a>
+        </nav>
+    </div>
+
+    <div class="nav-menu">
+        <span class="menu-label">Cuenta</span>
+        <a href="Perfil.html" class="menu-link">
+            <i class="ph ph-identification-badge"></i> Gestión de Identidad
+        </a>
+        <a href="Configuraciones.html" class="menu-link">
+            <i class="ph ph-sliders-horizontal"></i> Preferencias del Sistema
+        </a>
+        <a href="Loguin.html" class="menu-link logout">
+            <i class="ph ph-sign-out"></i> Finalizar Sesión
+        </a>
+    </div>
+</aside>
+
+<main class="content">
+
+    <header class="header">
+        <div class="header-titles">
+            <h1>Monitoreo Geoespacial</h1>
+            <p>Visualización cartográfica y telemetría de red hídrica en tiempo real.</p>
+        </div>
+        <div class="search-bar">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar coordenadas o regiones...">
+        </div>
+    </header>
+
+    <section class="filters box">
+        <div class="box-header" style="margin-bottom: 16px;">
+            <h3><i class="ph ph-faders c-blue"></i> Parámetros de Filtrado</h3>
+        </div>
+        
+        <div class="filter-controls">
+            <div class="input-group">
+                <label>Nivel de Calidad Operativa</label>
+                <div class="select-wrapper">
+                    <select>
+                        <option>Todos los cuadrantes</option>
+                        <option>Nodos Estables (Óptimo)</option>
+                        <option>Desviación Menor (Advertencia)</option>
+                        <option>Riesgo Crítico (Peligro)</option>
+                    </select>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Rango Temporal de Lectura</label>
+                <div class="select-wrapper">
+                    <select>
+                        <option>Histórico completo</option>
+                        <option>Últimas 24 horas</option>
+                        <option>Última semana (7 días)</option>
+                    </select>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="margin-top: 0; align-self: flex-end; width: auto; padding: 12px 24px;">
+                Aplicar Criterios
+            </button>
+        </div>
+    </section>
+
+    <section class="map-grid">
+        <div class="box map-card">
+            <h3>Visor Cartográfico de Nodos</h3>
+            <p class="subtitle">Selecciona los marcadores espaciales para extraer telemetría.</p>
+
+            <div id="mapa" class="map-container"></div>
+
+            <div class="map-legend">
+                <span class="legend-item"><div class="dot bg-green"></div> Óptimo</span>
+                <span class="legend-item"><div class="dot bg-orange"></div> Advertencia</span>
+                <span class="legend-item"><div class="dot bg-red"></div> Crítico</span>
+            </div>
+        </div>
+
+        <div class="box detail-card">
+            <h3><i class="ph ph-target c-primary"></i> Telemetría del Nodo</h3>
+
+            <div class="empty-state" id="detalle">
+                <i class="ph ph-map-pin-line"></i>
+                <p>Esperando selección cartográfica para extraer datos de los sensores...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="summary" style="margin-top: 24px;">
+        <div class="card">
+            <div class="card-info">
+                <h4>Nodos Estables</h4>
+                <span class="c-green">2</span>
+            </div>
+            <div class="card-icon bg-green"><i class="ph ph-check-circle"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Con Anomalías</h4>
+                <span class="c-orange">2</span>
+            </div>
+            <div class="card-icon bg-orange"><i class="ph ph-warning-circle"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Riesgo Crítico</h4>
+                <span class="c-red">1</span>
+            </div>
+            <div class="card-icon bg-red"><i class="ph ph-x-circle"></i></div>
+        </div>
+        <div class="card">
+            <div class="card-info">
+                <h4>Red Total (Activa)</h4>
+                <span class="c-blue">5</span>
+            </div>
+            <div class="card-icon bg-blue"><i class="ph ph-broadcast"></i></div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // Configuración inicial del mapa centrado en Popayán
+    const map = L.map('mapa').setView([2.4419, -76.6063], 13); // Zoom nivel 13 para ver la ciudad
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> | &copy; <a href="https://carto.com/">CARTO</a>'
+    }).addTo(map);
+
+    function mostrarDetalle(titulo, info, estadoClass, estadoTexto) {
+        const detalleContainer = document.getElementById('detalle');
+        detalleContainer.classList.remove('empty-state');
+        detalleContainer.classList.add('active-telemetry');
+        
+        detalleContainer.innerHTML = `
+            <div class="telemetry-header">
+                <i class="ph ph-radar badge-icon ${estadoClass}"></i>
+                <span class="telemetry-status ${estadoClass}">${estadoTexto}</span>
+            </div>
+            <h4 class="telemetry-title">${titulo}</h4>
+            <div class="telemetry-data">
+                <div class="data-row">
+                    <i class="ph ph-info"></i>
+                    <span>${info}</span>
+                </div>
+                <div class="data-row">
+                    <i class="ph ph-clock-counter-clockwise"></i>
+                    <span>Sincronizado al instante</span>
+                </div>
+            </div>
+            <button class="btn btn-outline" style="margin-top: 20px; width: 100%;">Generar Reporte Completo</button>
+        `;
+    }
+
+    // Marcador 1: Sector Histórico (Centro)
+    L.marker([2.4411, -76.6061]).addTo(map)
+        .bindPopup("<b>Popayán - Centro Histórico</b><br>Sensor #POP-01")
+        .on('click', () => mostrarDetalle(
+            'Popayán - Centro Histórico',
+            'Alerta: Déficit de cloro residual en la red. (Nivel bajo detectado)',
+            'c-orange',
+            'ADVERTENCIA MENOR'
+        ));
+
+    // Marcador 2: Sector Norte (Campanario)
+    L.marker([2.4645, -76.5862]).addTo(map)
+        .bindPopup("<b>Popayán - Norte (Campanario)</b><br>Sensor #POP-02")
+        .on('click', () => mostrarDetalle(
+            'Popayán - Norte',
+            'Métricas óptimas. Parámetros físico-químicos en norma.',
+            'c-green',
+            'ESTADO ÓPTIMO'
+        ));
+
+    // Marcador 3: Sector Occidente (El Ortigal / Variante)
+    L.marker([2.4542, -76.6215]).addTo(map)
+        .bindPopup("<b>Popayán - Occidente</b><br>Sensor #POP-03")
+        .on('click', () => mostrarDetalle(
+            'Popayán - Occidente',
+            'Riesgo Crítico: Índices de turbidez elevados tras fuertes lluvias.',
+            'c-red',
+            'RIESGO CRÍTICO'
+        ));
+</script>
+
+</body>
+</html>
