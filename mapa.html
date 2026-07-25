@@ -8,237 +8,543 @@
     <!-- Tipografías Premium -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Iconos Profesionales (Phosphor Icons) -->
+    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!-- Leaflet JS y CSS -->
+    <!-- === LEAFLET CSS (Para el mapa interactivo) === -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
     <!-- Hoja de estilos externa -->
     <link rel="stylesheet" href="mapa.css">
 </head>
 <body>
 
-<aside class="sidebar">
-    <div>
+<div class="layout">
+
+    <!-- === SIDEBAR BLANCO PREMIUM === -->
+    <aside class="sidebar">
         <div class="brand">
-            <img src="Logo.png" alt="Logo AquaCheck" class="brand-logo-img">
-            <h2>AQUA CHECK</h2>
-            <span>Plataforma Analítica</span>
+            <div class="brand-logo-wrapper">
+                <img src="Logo.png" alt="Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <i class="ph-fill ph-drop fallback-icon" style="display:none; color: #0d9488; font-size: 32px;"></i>
+            </div>
+            <div class="brand-text">
+                <h2>AQUA CHECK</h2>
+                <span>Plataforma Analítica</span>
+            </div>
         </div>
 
-        <nav class="nav-menu">
-            <span class="menu-label">Navegación Principal</span>
-            
-            <a href="inicio.html" class="menu-link">
-                <i class="ph ph-squares-four"></i> Panel Principal
-            </a>
-            <a href="mapa.html" class="menu-link active">
-                <i class="ph ph-map-trifold"></i> Monitoreo Satelital
-            </a>
-            <a href="Tendencias.html" class="menu-link">
-                <i class="ph ph-chart-line-up"></i> Analítica y Métricas
-            </a>
-            <a href="Notificaciones.html" class="menu-link">
-                <i class="ph ph-bell-ringing"></i> Centro de Alertas
-            </a>
-            <a href="Educacion.html" class="menu-link">
-                <i class="ph ph-books"></i> Base de Conocimiento
-            </a>
-            
-            <span class="menu-label" style="margin-top: 15px;">Smart Data</span>
-            <a href="IA.html" class="menu-link highlight">
-                <i class="ph ph-cpu"></i> Motor Predictivo IA
-            </a>
-        </nav>
-    </div>
+        <div class="sidebar-scroll">
+            <nav class="nav-menu">
+                <span class="menu-label">NAVEGACIÓN PRINCIPAL</span>
+                
+                <a href="Inicio.html" class="menu-link">
+                    <i class="ph ph-squares-four"></i> Panel Principal
+                </a>
+                <!-- MENÚ ACTIVO: Monitoreo Satelital -->
+                <a href="mapa.html" class="menu-link active">
+                    <i class="ph ph-map-trifold"></i> Monitoreo Satelital
+                </a>
+                <a href="#" class="menu-link">
+                    <i class="ph ph-chart-line-up"></i> Analítica y Métricas
+                </a>
+                <a href="Notificaciones.html" class="menu-link">
+                    <i class="ph ph-bell"></i> Centro de Alertas
+                </a>
+                <a href="Educacion.html" class="menu-link">
+                    <i class="ph ph-books"></i> Base de Conocimiento
+                </a>
+                <a href="Comunidad.html" class="menu-link">
+                    <i class="ph ph-users-three"></i> Comunidad
+                </a>
+                
+                <span class="menu-label mt-15">SMART DATA</span>
+                <a href="#" class="menu-link highlight">
+                    <i class="ph ph-cpu"></i> Motor Predictivo IA
+                </a>
 
-    <div class="nav-menu">
-        <span class="menu-label">Cuenta</span>
-        <a href="Perfil.html" class="menu-link">
-            <i class="ph ph-identification-badge"></i> Gestión de Identidad
-        </a>
-        <a href="Configuraciones.html" class="menu-link">
-            <i class="ph ph-sliders-horizontal"></i> Preferencias del Sistema
-        </a>
-        <a href="Loguin.html" class="menu-link logout">
-            <i class="ph ph-sign-out"></i> Finalizar Sesión
-        </a>
-    </div>
-</aside>
-
-<main class="content">
-
-    <header class="header">
-        <div class="header-titles">
-            <h1>Monitoreo Geoespacial</h1>
-            <p>Visualización cartográfica y telemetría de red hídrica en tiempo real.</p>
+                <span class="menu-label mt-15">CUENTA</span>
+                <a href="#" class="menu-link">
+                    <i class="ph ph-sliders-horizontal"></i> Preferencias del Sistema
+                </a>
+                <a href="#" class="menu-link logout">
+                    <i class="ph ph-sign-out"></i> Finalizar Sesión
+                </a>
+            </nav>
         </div>
-        <div class="search-bar">
-            <i class="ph ph-magnifying-glass"></i>
-            <input type="text" placeholder="Buscar coordenadas o regiones...">
-        </div>
-    </header>
+    </aside>
 
-    <section class="filters box">
-        <div class="box-header" style="margin-bottom: 16px;">
-            <h3><i class="ph ph-faders c-blue"></i> Parámetros de Filtrado</h3>
-        </div>
-        
-        <div class="filter-controls">
-            <div class="input-group">
-                <label>Nivel de Calidad Operativa</label>
+    <!-- === CONTENIDO PRINCIPAL === -->
+    <main class="content">
+
+        <!-- HEADER -->
+        <header class="header fade-in-up">
+            <div class="header-titles">
+                <h1>Monitoreo Geoespacial</h1>
+                <p>Visualización y análisis de calidad hídrica en tiempo real.</p>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar comunas, estaciones, sensores...">
+                </div>
+                
+                <button class="icon-btn relative" title="Notificaciones">
+                    <i class="ph ph-bell"></i>
+                    <span class="badge-red pulse-anim">3</span>
+                </button>
+
+                <div class="profile-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0d9488&color=fff" alt="Perfil">
+                </div>
+            </div>
+        </header>
+
+        <!-- BARRA DE FILTROS -->
+        <section class="filters-bar box fade-in-up delay-1">
+            <div class="filter-group">
+                <label>Comuna</label>
                 <div class="select-wrapper">
-                    <select>
-                        <option>Todos los cuadrantes</option>
-                        <option>Nodos Estables (Óptimo)</option>
-                        <option>Desviación Menor (Advertencia)</option>
-                        <option>Riesgo Crítico (Peligro)</option>
-                    </select>
+                    <select><option>Todas las comunas</option></select>
                     <i class="ph ph-caret-down"></i>
                 </div>
             </div>
-
-            <div class="input-group">
-                <label>Rango Temporal de Lectura</label>
+            <div class="filter-group">
+                <label>Estación / Sensor</label>
                 <div class="select-wrapper">
-                    <select>
-                        <option>Histórico completo</option>
-                        <option>Últimas 24 horas</option>
-                        <option>Última semana (7 días)</option>
-                    </select>
+                    <select><option>Todos los sensores</option></select>
                     <i class="ph ph-caret-down"></i>
                 </div>
             </div>
+            <div class="filter-group">
+                <label>Rango de fechas</label>
+                <div class="select-wrapper">
+                    <select><option>01/07/2026 - 24/07/2026</option></select>
+                    <i class="ph ph-calendar-blank"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>Hora</label>
+                <div class="select-wrapper">
+                    <select><option>Todas las horas</option></select>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn-clear"><i class="ph ph-arrows-clockwise"></i> Limpiar filtros</button>
+            </div>
+        </section>
+
+        <!-- GRID PRINCIPAL: MAPA Y DETALLES -->
+        <section class="map-dashboard-grid fade-in-up delay-2">
             
-            <button class="btn btn-primary" style="margin-top: 0; align-self: flex-end; width: auto; padding: 12px 24px;">
-                Aplicar Criterios
-            </button>
-        </div>
-    </section>
+            <!-- CONTENEDOR DEL MAPA INTERACTIVO -->
+            <div class="box map-wrapper" style="padding: 0; position: relative;">
+                
+                <!-- Div donde Leaflet dibujará el mapa -->
+                <div id="mapa" style="width: 100%; height: 100%; min-height: 500px; border-radius: 16px; z-index: 1;"></div>
 
-    <section class="map-grid">
-        <div class="box map-card">
-            <h3>Visor Cartográfico de Nodos</h3>
-            <p class="subtitle">Selecciona los marcadores espaciales para extraer telemetría.</p>
-
-            <div id="mapa" class="map-container"></div>
-
-            <div class="map-legend">
-                <span class="legend-item"><div class="dot bg-green"></div> Óptimo</span>
-                <span class="legend-item"><div class="dot bg-orange"></div> Advertencia</span>
-                <span class="legend-item"><div class="dot bg-red"></div> Crítico</span>
+                <!-- Leyenda Inferior Flotante -->
+                <div class="map-legend-bottom" style="z-index: 1000;">
+                    <span><span class="dot bg-success"></span> Óptimo</span>
+                    <span><span class="dot bg-warning"></span> Aceptable</span>
+                    <span><span class="dot bg-danger"></span> Malo</span>
+                    <span><span class="dot" style="background: #7f1d1d;"></span> Crítico</span>
+                </div>
             </div>
-        </div>
 
-        <div class="box detail-card">
-            <h3><i class="ph ph-target c-primary"></i> Telemetría del Nodo</h3>
+            <!-- PANEL DE DETALLES (Derecha) -->
+            <div class="box details-panel">
+                
+                <div class="details-header">
+                    <div class="dh-title">
+                        <i class="ph-fill ph-warning-octagon c-danger" style="font-size: 24px;"></i>
+                        <h2>Río Molino - Estación 1</h2>
+                        <span class="badge-status danger">Riesgo crítico</span>
+                    </div>
+                    <button class="close-btn"><i class="ph ph-x"></i></button>
+                </div>
 
-            <div class="empty-state" id="detalle">
-                <i class="ph ph-map-pin-line"></i>
-                <p>Esperando selección cartográfica para extraer datos de los sensores...</p>
-            </div>
-        </div>
-    </section>
+                <!-- Pestañas -->
+                <div class="details-tabs">
+                    <button class="tab-btn active">Resumen</button>
+                    <button class="tab-btn">Historial</button>
+                    <button class="tab-btn">Descargas</button>
+                    <button class="tab-btn">Información</button>
+                </div>
 
-    <section class="summary" style="margin-top: 24px;">
-        <div class="card">
-            <div class="card-info">
-                <h4>Nodos Estables</h4>
-                <span class="c-green">2</span>
-            </div>
-            <div class="card-icon bg-green"><i class="ph ph-check-circle"></i></div>
-        </div>
-        <div class="card">
-            <div class="card-info">
-                <h4>Con Anomalías</h4>
-                <span class="c-orange">2</span>
-            </div>
-            <div class="card-icon bg-orange"><i class="ph ph-warning-circle"></i></div>
-        </div>
-        <div class="card">
-            <div class="card-info">
-                <h4>Riesgo Crítico</h4>
-                <span class="c-red">1</span>
-            </div>
-            <div class="card-icon bg-red"><i class="ph ph-x-circle"></i></div>
-        </div>
-        <div class="card">
-            <div class="card-info">
-                <h4>Red Total (Activa)</h4>
-                <span class="c-blue">5</span>
-            </div>
-            <div class="card-icon bg-blue"><i class="ph ph-broadcast"></i></div>
-        </div>
-    </section>
+                <!-- Contenido Resumen -->
+                <div class="details-content">
+                    
+                    <div class="score-params-grid">
+                        <!-- Puntaje ICA -->
+                        <div class="ica-score-box">
+                            <span class="text-muted">ICA (Índice de Calidad del Agua)</span>
+                            <div class="score-value">
+                                <h1>28</h1>
+                                <span class="badge-status danger">Malo</span>
+                            </div>
+                            <span class="text-muted">24/07/2026 - 11:15 a. m.</span>
+                        </div>
 
-</main>
+                        <!-- Parámetros Críticos -->
+                        <div class="params-box">
+                            <span class="text-muted" style="margin-bottom: 10px; display: block;">Parámetros críticos</span>
+                            <div class="param-row">
+                                <span>Turbidez</span>
+                                <strong class="c-danger">Alto</strong>
+                            </div>
+                            <div class="param-row">
+                                <span>pH</span>
+                                <strong class="c-danger">Bajo</strong>
+                            </div>
+                            <div class="param-row">
+                                <span>Sólidos Disueltos</span>
+                                <strong class="c-danger">Alto</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de Información -->
+                    <div class="info-grid mt-20">
+                        <div class="info-item">
+                            <span class="text-muted">Comuna</span>
+                            <strong>Comuna 2<br>(Santa Teresa)</strong>
+                        </div>
+                        <div class="info-item">
+                            <span class="text-muted">Coordenadas <i class="ph ph-copy"></i></span>
+                            <strong>2.4456° N<br>76.6147° W</strong>
+                        </div>
+                        <div class="info-item">
+                            <span class="text-muted">Responsable</span>
+                            <strong>María Camila Rivera</strong>
+                            <span class="text-muted" style="font-size: 11px;">Técnico Ambiental</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="text-muted">Estado</span>
+                            <strong class="c-success flex-center"><span class="dot bg-success"></span> Activo</strong>
+                        </div>
+                    </div>
+
+                    <!-- Textos Explicativos -->
+                    <div class="text-blocks-grid mt-20">
+                        <div class="text-block">
+                            <strong>¿Por qué el agua presenta estas características?</strong>
+                            <p>Se detectaron niveles elevados de turbidez y sólidos disueltos, posiblemente por arrastre de sedimentos debido a lluvias recientes y vertimientos aguas arriba de la cuenca.</p>
+                        </div>
+                        <div class="text-block">
+                            <strong>Conclusión</strong>
+                            <p>El agua no es apta para consumo humano ni uso recreativo. Se recomienda monitoreo continuo y revisar fuentes de contaminación.</p>
+                        </div>
+                    </div>
+
+                    <!-- Footer del Panel -->
+                    <div class="panel-footer mt-20">
+                        <div class="method-info">
+                            <strong>¿Cómo se realizó la prueba?</strong>
+                            <p>Muestreo en campo con equipo multiparámetro portátil (Hach HQ40d). Protocolo: PT-AGUA-01 v3.2</p>
+                            <div class="tech-info mt-10">
+                                <i class="ph ph-user-circle"></i>
+                                <div>
+                                    <strong>María Camila Rivera</strong>
+                                    <span>Técnico Ambiental | ID: TA-0158</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="download-action">
+                            <span class="text-muted">Descargar prueba</span>
+                            <button class="btn-outline-success mt-10"><i class="ph ph-download-simple"></i> Descargar PDF</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLA DE HISTORIAL (Sincronizada con todos los puntos del mapa) -->
+        <section class="box fade-in-up delay-3 mt-20" style="padding: 0; overflow: hidden;">
+                <div class="box-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border); margin-bottom: 0;">
+                <div>
+                    <h2>Historial de Pruebas de Calidad del Agua</h2>
+                    <p class="subtitle" style="margin-top: 4px;">Consulta y descarga los resultados de las pruebas realizadas.</p>
+                </div>
+                <button class="btn-outline-success" style="white-space: nowrap;"><i class="ph ph-download-simple"></i> Descargar reporte completo</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha y hora</th>
+                            <th>Comuna</th>
+                            <th>Estación / Sensor</th>
+                            <th>ICA</th>
+                            <th>Resultado</th>
+                            <th>Responsable</th>
+                            <th style="text-align: center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Punto 1: Río Molino -->
+                        <tr>
+                            <td><strong>24/07/2026</strong><br><span class="text-muted">11:15 a. m.</span></td>
+                            <td><div class="flex-center"><i class="ph ph-map-pin c-muted"></i><div><strong>Comuna 2</strong><br><span class="text-muted">(Santa Teresa)</span></div></div></td>
+                            <td><strong>Río Molino - Estación 1</strong><br><span class="text-muted">(Sensor #A12)</span></td>
+                            <td><strong class="c-danger">28</strong></td>
+                            <td><span class="status-text c-danger"><span class="dot bg-danger"></span> Malo</span></td>
+                            <td><strong>María Camila Rivera</strong><br><span class="text-muted">Técnico Ambiental</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button title="Ver detalles"><i class="ph ph-eye"></i></button>
+                                    <button title="Descargar"><i class="ph ph-download-simple"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Punto 2: Río Cauca -->
+                        <tr>
+                            <td><strong>24/07/2026</strong><br><span class="text-muted">09:30 a. m.</span></td>
+                            <td><div class="flex-center"><i class="ph ph-map-pin c-muted"></i><div><strong>Comuna 6</strong><br><span class="text-muted">(La Paz)</span></div></div></td>
+                            <td><strong>Río Cauca - Estación 3</strong><br><span class="text-muted">(Sensor #B07)</span></td>
+                            <td><strong class="c-success">85</strong></td>
+                            <td><span class="status-text c-success"><span class="dot bg-success"></span> Bueno</span></td>
+                            <td><strong>Andrés Valderrama</strong><br><span class="text-muted">Técnico Ambiental</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button title="Ver detalles"><i class="ph ph-eye"></i></button>
+                                    <button title="Descargar"><i class="ph ph-download-simple"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Punto 3: Río Ejido -->
+                        <tr>
+                            <td><strong>23/07/2026</strong><br><span class="text-muted">08:10 a. m.</span></td>
+                            <td><div class="flex-center"><i class="ph ph-map-pin c-muted"></i><div><strong>Comuna 1</strong><br><span class="text-muted">(Centro)</span></div></div></td>
+                            <td><strong>Río Ejido - Estación 1</strong><br><span class="text-muted">(Sensor #D11)</span></td>
+                            <td><strong class="c-success">78</strong></td>
+                            <td><span class="status-text c-success"><span class="dot bg-success"></span> Bueno</span></td>
+                            <td><strong>Carlos Díaz</strong><br><span class="text-muted">Técnico Ambiental</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button title="Ver detalles"><i class="ph ph-eye"></i></button>
+                                    <button title="Descargar"><i class="ph ph-download-simple"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Punto 4: Quebrada Molino -->
+                        <tr>
+                            <td><strong>23/07/2026</strong><br><span class="text-muted">10:00 a. m.</span></td>
+                            <td><div class="flex-center"><i class="ph ph-map-pin c-muted"></i><div><strong>Comuna 4</strong><br><span class="text-muted">(San José)</span></div></div></td>
+                            <td><strong>Quebrada Molino</strong><br><span class="text-muted">(Sensor #P04)</span></td>
+                            <td><strong class="c-success">92</strong></td>
+                            <td><span class="status-text c-success"><span class="dot bg-success"></span> Óptimo</span></td>
+                            <td><strong>Laura Fernández</strong><br><span class="text-muted">Técnico Ambiental</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button title="Ver detalles"><i class="ph ph-eye"></i></button>
+                                    <button title="Descargar"><i class="ph ph-download-simple"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Punto 5: Río Blanco -->
+                        <tr>
+                            <td><strong>22/07/2026</strong><br><span class="text-muted">03:20 p. m.</span></td>
+                            <td><div class="flex-center"><i class="ph ph-map-pin c-muted"></i><div><strong>Comuna 9</strong><br><span class="text-muted">(Pomona)</span></div></div></td>
+                            <td><strong>Río Blanco - Estación 2</strong><br><span class="text-muted">(Sensor #A18)</span></td>
+                            <td><strong class="c-warning">62</strong></td>
+                            <td><span class="status-text c-warning"><span class="dot bg-warning"></span> Aceptable</span></td>
+                            <td><strong>María Camila Rivera</strong><br><span class="text-muted">Técnico Ambiental</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button title="Ver detalles"><i class="ph ph-eye"></i></button>
+                                    <button title="Descargar"><i class="ph ph-download-simple"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Punto 6: Quebrada La Pamba -->
+                        <tr>
+                            <td><strong>23/07/2026</strong><br><span class="text-muted">04:45 p. m.</span></td>
+                            <td><div class="flex-center"><i class="ph ph-map-pin c-muted"></i><div><strong>Comuna 8</strong><br><span class="text-muted">(El Prado)</span></div></div></td>
+                            <td><strong>Quebrada La Pamba</strong><br><span class="text-muted">(Sensor #C21)</span></td>
+                            <td><strong class="c-warning">58</strong></td>
+                            <td><span class="status-text c-warning"><span class="dot bg-warning"></span> Aceptable</span></td>
+                            <td><strong>Andrés Valderrama</strong><br><span class="text-muted">Técnico Ambiental</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button title="Ver detalles"><i class="ph ph-eye"></i></button>
+                                    <button title="Descargar"><i class="ph ph-download-simple"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            <div class="pagination">
+                <span>Mostrando 1 a 6 de 128 pruebas</span>
+                <div class="page-controls">
+                    <button><i class="ph ph-caret-left"></i></button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button><i class="ph ph-dots-three"></i></button>
+                    <button>22</button>
+                    <button><i class="ph ph-caret-right"></i></button>
+                </div>
+                <div class="page-size">
+                    <span>Registros por página</span>
+                    <select><option>6</option><option>10</option></select>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- === LEAFLET JS (Para el mapa interactivo) === -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
-    // Configuración inicial del mapa centrado en Popayán
-    const map = L.map('mapa').setView([2.4419, -76.6063], 13); // Zoom nivel 13 para ver la ciudad
+    // ==========================================
+    // 1. CONFIGURACIÓN DEL MAPA LEAFLET
+    // ==========================================
+    const map = L.map('mapa', {
+        zoomControl: true
+    }).setView([2.4419, -76.6063], 13);
 
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> | &copy; <a href="https://carto.com/">CARTO</a>'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
     }).addTo(map);
 
-    function mostrarDetalle(titulo, info, estadoClass, estadoTexto) {
-        const detalleContainer = document.getElementById('detalle');
-        detalleContainer.classList.remove('empty-state');
-        detalleContainer.classList.add('active-telemetry');
-        
-        detalleContainer.innerHTML = `
-            <div class="telemetry-header">
-                <i class="ph ph-radar badge-icon ${estadoClass}"></i>
-                <span class="telemetry-status ${estadoClass}">${estadoTexto}</span>
-            </div>
-            <h4 class="telemetry-title">${titulo}</h4>
-            <div class="telemetry-data">
-                <div class="data-row">
-                    <i class="ph ph-info"></i>
-                    <span>${info}</span>
-                </div>
-                <div class="data-row">
-                    <i class="ph ph-clock-counter-clockwise"></i>
-                    <span>Sincronizado al instante</span>
-                </div>
-            </div>
-            <button class="btn btn-outline" style="margin-top: 20px; width: 100%;">Generar Reporte Completo</button>
-        `;
+    function createCustomIcon(color, number, isPulsing = false) {
+        const pulseClass = isPulsing ? 'pulse-danger' : '';
+        return L.divIcon({
+            className: 'custom-leaflet-marker',
+            html: `<div class="map-pin pin-${color} ${pulseClass}">${number}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+        });
     }
 
-    // Marcador 1: Sector Histórico (Centro)
-    L.marker([2.4411, -76.6061]).addTo(map)
-        .bindPopup("<b>Popayán - Centro Histórico</b><br>Sensor #POP-01")
-        .on('click', () => mostrarDetalle(
-            'Popayán - Centro Histórico',
-            'Alerta: Déficit de cloro residual en la red. (Nivel bajo detectado)',
-            'c-orange',
-            'ADVERTENCIA MENOR'
-        ));
+    // ==========================================
+    // 2. FUNCIÓN PARA ACTUALIZAR EL PANEL LATERAL
+    // ==========================================
+    const detailsPanel = document.querySelector('.details-panel');
 
-    // Marcador 2: Sector Norte (Campanario)
-    L.marker([2.4645, -76.5862]).addTo(map)
-        .bindPopup("<b>Popayán - Norte (Campanario)</b><br>Sensor #POP-02")
-        .on('click', () => mostrarDetalle(
-            'Popayán - Norte',
-            'Métricas óptimas. Parámetros físico-químicos en norma.',
-            'c-green',
-            'ESTADO ÓPTIMO'
-        ));
+    function actualizarPanel(datos) {
+        // Determinamos los colores y los iconos según el estado
+        let colorClass = 'success';
+        let iconClass = 'ph-check-circle';
+        let estadoBadge = 'Óptimo';
 
-    // Marcador 3: Sector Occidente (El Ortigal / Variante)
-    L.marker([2.4542, -76.6215]).addTo(map)
-        .bindPopup("<b>Popayán - Occidente</b><br>Sensor #POP-03")
-        .on('click', () => mostrarDetalle(
-            'Popayán - Occidente',
-            'Riesgo Crítico: Índices de turbidez elevados tras fuertes lluvias.',
-            'c-red',
-            'RIESGO CRÍTICO'
-        ));
+        if(datos.estadoTexto.includes('Malo') || datos.estadoTexto.includes('Crítico')) { 
+            colorClass = 'danger'; 
+            iconClass = 'ph-warning-octagon'; 
+            estadoBadge = 'Riesgo crítico';
+        } else if(datos.estadoTexto.includes('Aceptable')) { 
+            colorClass = 'warning'; 
+            iconClass = 'ph-warning'; 
+            estadoBadge = 'Aceptable';
+        } else if(datos.estadoTexto.includes('Bueno') || datos.estadoTexto.includes('Óptimo')) {
+            colorClass = 'success'; 
+            iconClass = 'ph-check-circle'; 
+            estadoBadge = 'Bueno';
+        }
+
+        // --- ACTUALIZAMOS EL HTML DEL PANEL DERECHO ---
+        
+        // Título y Badge superior
+        document.querySelector('.dh-title h2').innerText = datos.estacion;
+        document.querySelector('.dh-title .badge-status').className = `badge-status ${colorClass}`;
+        document.querySelector('.dh-title .badge-status').innerText = estadoBadge;
+        document.querySelector('.dh-title i').className = `ph-fill ${iconClass} c-${colorClass}`;
+
+        // Puntaje ICA central
+        document.querySelector('.score-value h1').innerText = datos.ica;
+        document.querySelector('.score-value .badge-status').className = `badge-status ${colorClass}`;
+        document.querySelector('.score-value .badge-status').innerText = datos.estadoTexto;
+        document.querySelector('.ica-score-box > span:last-child').innerText = datos.fechaHora;
+
+        // Cuadrícula de Información (Comuna y Responsable)
+        const infoItems = document.querySelectorAll('.info-grid .info-item strong');
+        infoItems[0].innerHTML = datos.comuna; 
+        infoItems[2].innerText = datos.responsable; 
+
+        // Footer del panel (Responsable)
+        document.querySelector('.tech-info strong').innerText = datos.responsable;
+
+        // --- ANIMACIÓN DE TRANSICIÓN ---
+        detailsPanel.style.opacity = '0';
+        detailsPanel.style.transform = 'translateY(10px)';
+        
+        setTimeout(() => {
+            detailsPanel.style.transition = 'all 0.4s ease';
+            detailsPanel.style.opacity = '1';
+            detailsPanel.style.transform = 'translateY(0)';
+        }, 100);
+
+        // Scroll automático en móviles
+        if(window.innerWidth <= 1200) {
+            detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // ==========================================
+    // 3. AÑADIR PINES AL MAPA CON EVENTO CLICK
+    // ==========================================
+    
+    // Base de datos para los pines del mapa (Coincide con la tabla)
+    const estacionesData = [
+        { lat: 2.4411, lng: -76.6061, color: 'danger', num: '1', pulse: true, data: { estacion: 'Río Molino - Estación 1', comuna: 'Comuna 2', ica: '28', estadoTexto: 'Malo', responsable: 'María Camila Rivera', fechaHora: '24/07/2026 - 11:15 a. m.' } },
+        { lat: 2.4645, lng: -76.5862, color: 'green', num: '12', pulse: false, data: { estacion: 'Río Cauca - Estación 3', comuna: 'Comuna 6', ica: '85', estadoTexto: 'Bueno', responsable: 'Andrés Valderrama', fechaHora: '24/07/2026 - 09:30 a. m.' } },
+        { lat: 2.4542, lng: -76.6215, color: 'green', num: '8', pulse: false, data: { estacion: 'Río Ejido - Estación 1', comuna: 'Comuna 1', ica: '78', estadoTexto: 'Bueno', responsable: 'Carlos Díaz', fechaHora: '23/07/2026 - 08:10 a. m.' } },
+        { lat: 2.4312, lng: -76.6100, color: 'green', num: '9', pulse: false, data: { estacion: 'Quebrada Pubús', comuna: 'Comuna 4', ica: '92', estadoTexto: 'Óptimo', responsable: 'Laura Fernández', fechaHora: '23/07/2026 - 10:00 a. m.' } },
+        { lat: 2.4480, lng: -76.5900, color: 'warning', num: '7', pulse: false, data: { estacion: 'Río Blanco - Estación 2', comuna: 'Comuna 9', ica: '62', estadoTexto: 'Aceptable', responsable: 'María Camila Rivera', fechaHora: '22/07/2026 - 03:20 p. m.' } },
+        { lat: 2.4250, lng: -76.5950, color: 'warning', num: '3', pulse: false, data: { estacion: 'Quebrada La Pamba', comuna: 'Comuna 8', ica: '58', estadoTexto: 'Aceptable', responsable: 'Andrés Valderrama', fechaHora: '23/07/2026 - 04:45 p. m.' } }
+    ];
+
+    // Recorremos los datos y creamos los marcadores
+    estacionesData.forEach(estacion => {
+        const marker = L.marker([estacion.lat, estacion.lng], {
+            icon: createCustomIcon(estacion.color, estacion.num, estacion.pulse)
+        }).addTo(map);
+
+        // Al hacer clic en el pin, actualizamos el panel
+        marker.on('click', () => {
+            actualizarPanel(estacion.data);
+        });
+    });
+
+    // ==========================================
+    // 4. EVENTO CLICK EN LA TABLA (El Ojito)
+    // ==========================================
+    const viewButtons = document.querySelectorAll('.action-btns button:first-child');
+
+    viewButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const row = this.closest('tr');
+            
+            const datosTabla = {
+                fechaHora: row.cells[0].innerText.trim().replace('\n', ' - '),
+                comuna: row.cells[1].innerText.trim().split('\n')[0],
+                estacion: row.cells[2].querySelector('strong').innerText.trim(),
+                ica: row.cells[3].innerText.trim(),
+                estadoTexto: row.cells[4].innerText.trim(),
+                responsable: row.cells[5].querySelector('strong').innerText.trim()
+            };
+
+            actualizarPanel(datosTabla);
+        });
+    });
 </script>
 
 </body>

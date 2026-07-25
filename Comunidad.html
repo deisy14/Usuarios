@@ -2,18 +2,18 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>AquaCheck | Red Ciudadana</title>
+    <title>AquaCheck | Comunidad</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Tipografías Premium -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+    
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!-- CSS -->
+    <!-- Hoja de estilos externa -->
     <link rel="stylesheet" href="Comunidad.css">
 </head>
 <body>
@@ -23,297 +23,358 @@
     <!-- === SIDEBAR BLANCO PREMIUM === -->
     <aside class="sidebar">
         <div class="brand">
-            <img src="AquaCheck.jpg" alt="Logo" class="brand-logo-img" onerror="this.style.display='none'">
-            <h2>AQUA CHECK</h2>
-            <span>Administrador</span>
+            <div class="brand-logo-wrapper">
+                <img src="Logo.png" alt="Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <i class="ph-fill ph-drop fallback-icon" style="display:none; color: #0d9488; font-size: 32px;"></i>
+            </div>
+            <div class="brand-text">
+                <h2>AQUA CHECK</h2>
+                <span>Plataforma Analítica</span>
+            </div>
         </div>
 
-        <nav class="nav-menu">
-            <span class="menu-label">Plataforma de Gestión</span>
-            <a href="Dashboard.html" class="menu-link"><i class="ph ph-house"></i> Inicio</a>
-            <a href="#" class="menu-link"><i class="ph ph-squares-four"></i> Panel</a>
-            <a href="#" class="menu-link"><i class="ph ph-users"></i> Usuarios</a>
-            <a href="#" class="menu-link"><i class="ph ph-flask"></i> Químicos</a>
-            <a href="#" class="menu-link"><i class="ph ph-test-tube"></i> Muestras</a>
-            <a href="#" class="menu-link"><i class="ph ph-bell"></i> Alertas</a>
-            
-            <!-- MENÚ ACTIVO: COMUNIDAD -->
-            <a href="Comunidad.html" class="menu-link active"><i class="ph ph-users-three"></i> Comunidad</a>
-        </nav>
+        <div class="sidebar-scroll">
+            <nav class="nav-menu">
+                <a href="#" class="menu-link"><i class="ph ph-house"></i> Panel Principal</a>
+                <a href="#" class="menu-link"><i class="ph ph-map-trifold"></i> Monitoreo Satelital</a>
+                <a href="#" class="menu-link"><i class="ph ph-chart-line-up"></i> Analítica y Métricas</a>
+                <a href="#" class="menu-link"><i class="ph ph-bell"></i> Centro de Alertas <span class="badge-count">3</span></a>
+                <a href="#" class="menu-link"><i class="ph ph-books"></i> Base de Conocimiento</a>
+                
+                <!-- MENÚ ACTIVO: COMUNIDAD -->
+                <a href="#" class="menu-link active"><i class="ph ph-users-three"></i> Comunidad</a>
+                
+                <span class="menu-label mt-15">SMART DATA</span>
+                <a href="#" class="menu-link"><i class="ph ph-cpu"></i> Motor Predictivo IA</a>
 
-        <div class="nav-menu sidebar-bottom">
-            <span class="menu-label">CUENTA</span>
-            <a href="#" class="menu-link"><i class="ph ph-user"></i> Mi perfil</a>
-            <a href="#" class="menu-link"><i class="ph ph-gear"></i> Configuración</a>
-            <a href="#" class="menu-link logout"><i class="ph ph-sign-out"></i> Cerrar sesión</a>
+                <span class="menu-label mt-15">CUENTA</span>
+                <a href="#" class="menu-link"><i class="ph ph-user-circle"></i> Mi perfil</a>
+                <a href="#" class="menu-link"><i class="ph ph-gear"></i> Preferencias del Sistema</a>
+                <a href="#" class="menu-link logout"><i class="ph ph-sign-out"></i> Finalizar Sesión</a>
+            </nav>
+
+            <div class="sidebar-promo">
+                <i class="ph ph-leaf"></i>
+                <p>Comprometidos con el cuidado del agua y del planeta</p>
+            </div>
         </div>
     </aside>
 
     <!-- === CONTENIDO PRINCIPAL === -->
     <main class="content">
 
-        <!-- FONDO ANIMADO DE GOTAS DE AGUA -->
-        <div class="water-background">
-            <div class="water-drop d1"></div>
-            <div class="water-drop d2"></div>
-            <div class="water-drop d3"></div>
-        </div>
-
         <!-- HEADER -->
-        <header class="header fade-in-up relative-z">
+        <header class="header fade-in-up">
             <div class="header-titles">
-                <h1>Red Ciudadana</h1>
-                <p>Monitoreo colaborativo y reportes de la comunidad en tiempo real.</p>
+                <h1>¡Bienvenida, Deisy! </h1>
+                <p>Conecta, participa y genera impacto positivo. </p>
             </div>
 
             <div class="header-actions">
                 <div class="search-bar">
                     <i class="ph ph-magnifying-glass"></i>
-                    <input type="text" placeholder="Buscar reportes, zonas o usuarios...">
+                    <input type="text" placeholder="Buscar coordenadas, métricas o regiones...">
                 </div>
                 
                 <button class="icon-btn relative" title="Notificaciones">
                     <i class="ph ph-bell"></i>
-                    <span class="badge-red pulse-anim">2</span>
+                    <span class="badge-red pulse-anim">3</span>
                 </button>
 
-                <div class="profile-btn">
-                    <img src="https://ui-avatars.com/api/?name=Admin&background=e2e8f0&color=475569" alt="Perfil">
-                    <div class="profile-text">
-                        <strong>Admin</strong>
-                        <span>Administrador</span>
-                    </div>
-                    <i class="ph ph-caret-down"></i>
+                <div class="profile-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Deisy&background=0284c7&color=fff" alt="Perfil">
                 </div>
             </div>
         </header>
 
-        <!-- BANNER COMUNIDAD -->
-        <section class="top-banner glass-effect fade-in-up delay-1 relative-z">
-            <div class="banner-text">
-                <span class="status-pill"><span class="dot-green pulse"></span> Módulo Colaborativo Activo</span>
-                <h1>Monitoreo Participativo</h1>
-                <p>La comunidad es nuestros ojos en el terreno. Revisa los reportes ciudadanos, valida alertas tempranas y coordina campañas de limpieza hídrica.</p>
+        <!-- BANNER HERO (Tu voz, tu acción) -->
+        <section class="hero-banner fade-in-up delay-1">
+            <div class="hero-overlay"></div>
+            
+            <div class="hero-left">
+                <h2>Tu voz, tu acción,<br>nuestro planeta <i class="ph-fill ph-leaf c-green"></i></h2>
+                <p>Cada reporte, cada idea y cada acción cuenta<br>para un futuro con agua limpia y vida.</p>
+                <button class="btn-white">Conoce más <i class="ph-fill ph-play"></i></button>
             </div>
-            <div class="banner-illustration">
-                <i class="ph-fill ph-globe-hemisphere-west"></i>
+
+            <div class="hero-right glass-panel">
+                <div class="impact-content">
+                    <h3>Impacto de la comunidad</h3>
+                    <div class="impact-list">
+                        <div class="impact-item">
+                            <div class="impact-icon bg-green"><i class="ph ph-arrows-clockwise"></i></div>
+                            <div>
+                                <strong>1,248</strong>
+                                <span>Reportes realizados</span>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-icon bg-green"><i class="ph ph-leaf"></i></div>
+                            <div>
+                                <strong>356</strong>
+                                <span>Acciones completadas</span>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-icon bg-green"><i class="ph ph-users-three"></i></div>
+                            <div>
+                                <strong>8,742</strong>
+                                <span>Personas unidas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ILUSTRACIÓN 3D (Comunidad / Equipo) -->
+                <img src="https://cdn-icons-png.flaticon.com/512/10061/10061838.png" alt="Comunidad 3D" class="impact-illustration float-anim">
             </div>
         </section>
 
-        <!-- GRID PRINCIPAL DE LA COMUNIDAD -->
-        <section class="community-grid fade-in-up delay-2 relative-z">
+        <!-- GRID PRINCIPAL -->
+        <section class="main-grid fade-in-up delay-2">
             
-            <!-- COLUMNA IZQUIERDA: REPORTES Y FEED -->
-            <div class="feed-column">
+            <!-- COLUMNA IZQUIERDA -->
+            <div class="left-column">
                 
-                <!-- Generador de Reportes -->
-                <div class="box create-report">
-                    <div class="box-header" style="margin-bottom: 15px;">
-                        <h2><i class="ph-fill ph-megaphone c-primary"></i> Emitir Alerta Ciudadana</h2>
-                    </div>
-                    <div class="report-input-area">
-                        <img src="https://ui-avatars.com/api/?name=Admin&background=e2e8f0&color=475569" alt="Avatar">
-                        <textarea placeholder="Describe la anomalía hídrica observada en tu zona..."></textarea>
-                    </div>
-                    <div class="report-actions">
-                        <div class="action-tools">
-                            <button class="tool-btn"><i class="ph ph-map-pin c-danger"></i> Ubicación</button>
-                            <button class="tool-btn"><i class="ph ph-camera c-blue"></i> Evidencia</button>
-                            <button class="tool-btn"><i class="ph ph-drop c-primary"></i> Tipo de anomalía</button>
+                <!-- Acciones Rápidas -->
+                <div class="quick-actions-section">
+                    <h3 class="section-title">¿Qué quieres hacer hoy?</h3>
+                    <div class="quick-actions-grid">
+                        <div class="qa-card shimmer-card">
+                            <div class="qa-icon bg-green-light c-green"><i class="ph-fill ph-camera"></i></div>
+                            <span>Reportar<br>contaminación</span>
                         </div>
-                        <button class="btn-primary">Generar Reporte</button>
+                        <div class="qa-card shimmer-card">
+                            <div class="qa-icon bg-blue-light c-blue"><i class="ph-fill ph-calendar-blank"></i></div>
+                            <span>Ver<br>campañas</span>
+                        </div>
+                        <div class="qa-card shimmer-card">
+                            <div class="qa-icon bg-purple-light c-purple"><i class="ph-fill ph-chat-circle-dots"></i></div>
+                            <span>Participar en<br>foros</span>
+                        </div>
+                        <div class="qa-card shimmer-card">
+                            <div class="qa-icon bg-warning-light c-warning"><i class="ph-fill ph-trophy"></i></div>
+                            <span>Mis<br>reconocimientos</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Filtros del Feed -->
-                <div class="feed-filters">
-                    <button class="filter-tab active">Últimos Reportes</button>
-                    <button class="filter-tab">Alertas Críticas</button>
-                    <button class="filter-tab">Campañas Activas</button>
-                    <button class="filter-tab">Resueltos</button>
-                </div>
+                <!-- Publicaciones Destacadas -->
+                <div class="featured-post-section mt-30">
+                    <div class="section-header">
+                        <h3 class="section-title">Publicaciones destacadas</h3>
+                        <a href="#" class="link-success">Ver todas</a>
+                    </div>
 
-                <!-- Ticket de Reporte 1 (Crítico) -->
-                <div class="box ticket-card">
-                    <div class="ticket-header">
-                        <div class="ticket-user">
-                            <img src="https://ui-avatars.com/api/?name=Carlos+L&background=eff6ff&color=3b82f6" alt="User">
-                            <div>
-                                <strong>Carlos López</strong>
-                                <span><i class="ph-fill ph-map-pin c-danger"></i> Río Cauca - Sector Norte</span>
+                    <div class="box post-card">
+                        <div class="post-header">
+                            <img src="https://ui-avatars.com/api/?name=Maria+Lopez&background=e2e8f0" alt="Avatar" class="avatar-md">
+                            <div class="post-meta">
+                                <strong>María López <span class="badge-eco">Eco Líder</span></strong>
+                                <span>Guardiana del Río • Hace 2 horas</span>
+                            </div>
+                            <button class="icon-btn-transparent"><i class="ph ph-dots-three-vertical"></i></button>
+                        </div>
+                        <div class="post-body">
+                            <p>Hoy realizamos la siembra de 50 árboles en la ribera del río Molino.<br>¡Pequeñas acciones, grandes cambios! 🌱💧</p>
+                            
+                            <!-- Grid de 3 imágenes -->
+                            <div class="post-image-grid">
+                                <img src="https://www.alqueria.com.co/_next/image?url=https%3A%2F%2Falqueriauploads.s3.us-east-1.amazonaws.com%2Fprod%2FBlog_Alqueria_Sostenibilidad_reforestacion_d1f8f5ac3d.jpg&w=3840&q=75" alt="Siembra 1" class="img-large">
+                                <img src="https://humedalesbogota.com/wp-content/uploads/2022/02/siembradearboles_8459.jpg" alt="Siembra 2" class="img-small">
+                                <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?q=80&w=400&auto=format&fit=crop" alt="Siembra 3" class="img-small">
                             </div>
                         </div>
-                        <div class="ticket-status">
-                            <span class="badge-status danger">Riesgo Alto</span>
-                            <span class="time-text">Hace 15 min</span>
-                        </div>
-                    </div>
-                    <div class="ticket-body">
-                        <h3>Fuerte olor a químicos y coloración inusual</h3>
-                        <p>El agua presenta una tonalidad rojiza y un olor penetrante cerca de la descarga industrial. Requiere inspección inmediata del equipo técnico.</p>
-                        <div class="ticket-evidence">
-                            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=600&auto=format&fit=crop" alt="Evidencia">
-                        </div>
-                    </div>
-                    <div class="ticket-footer">
-                        <div class="ticket-stats">
-                            <span title="Validaciones de otros usuarios"><i class="ph-fill ph-check-circle c-success"></i> 12 Validaciones</span>
-                            <span><i class="ph-fill ph-chat-circle text-muted"></i> 3 Comentarios</span>
-                        </div>
-                        <button class="btn-outline btn-small">Asignar a Técnico</button>
-                    </div>
-                </div>
-
-                <!-- Ticket de Reporte 2 (Informativo / Campaña) -->
-                <div class="box ticket-card">
-                    <div class="ticket-header">
-                        <div class="ticket-user">
-                            <img src="https://ui-avatars.com/api/?name=Fundacion+Eco&background=ecfdf5&color=10b981" alt="User">
-                            <div>
-                                <strong>Fundación EcoVida</strong>
-                                <span><i class="ph-fill ph-map-pin c-primary"></i> Quebrada La Pamba</span>
+                        <div class="post-footer">
+                            <div class="post-interactions">
+                                <button class="c-danger"><i class="ph-fill ph-heart"></i> 45</button>
+                                <button><i class="ph ph-chat-circle"></i> 12</button>
+                                <button><i class="ph ph-share-network"></i> Compartir</button>
                             </div>
                         </div>
-                        <div class="ticket-status">
-                            <span class="badge-status success">Campaña</span>
-                            <span class="time-text">Hace 3 horas</span>
-                        </div>
-                    </div>
-                    <div class="ticket-body">
-                        <h3>Jornada de limpieza exitosa</h3>
-                        <p>Logramos retirar más de 500kg de residuos sólidos del cauce de la quebrada. Los niveles de turbidez deberían mejorar en las próximas lecturas de los sensores.</p>
-                    </div>
-                    <div class="ticket-footer">
-                        <div class="ticket-stats">
-                            <span><i class="ph-fill ph-hands-clapping c-warning"></i> 45 Aplausos</span>
-                            <span><i class="ph-fill ph-share-network text-muted"></i> Compartido 12 veces</span>
-                        </div>
-                        <button class="btn-outline btn-small">Ver Impacto</button>
                     </div>
                 </div>
 
             </div>
 
-            <!-- COLUMNA DERECHA: WIDGETS ANALÍTICOS -->
-            <div class="widgets-column">
+            <!-- COLUMNA DERECHA -->
+            <div class="right-column">
                 
-                <!-- Impacto Ciudadano -->
-                <div class="box">
-                    <div class="box-header">
-                        <h2>Impacto Comunitario</h2>
+                <!-- Campañas Activas -->
+                <div class="campaign-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Campañas activas</h3>
+                        <a href="#" class="link-success">Ver todas</a>
                     </div>
-                    <div class="impact-grid">
-                        <div class="impact-item">
-                            <i class="ph-fill ph-check-circle c-success"></i>
-                            <div>
-                                <strong>342</strong>
-                                <span>Reportes Resueltos</span>
-                            </div>
+                    <div class="box campaign-card">
+                        <div class="campaign-img-wrapper">
+                            <img src="https://www.elpais.com.co/resizer/v2/JYCXMCV7KNE5RF2NYG5DJVNQF4.jpg?auth=8c229c3b3641b71442d768235ac326acce25dd70bcd4d967656fcddf1afbc4a8&smart=true&quality=75&width=1280&height=720" alt="Campaña">
+                            <span class="badge-status success absolute-badge">En curso</span>
                         </div>
-                        <div class="impact-item">
-                            <i class="ph-fill ph-users-three c-primary"></i>
-                            <div>
-                                <strong>1.2K</strong>
-                                <span>Voluntarios Activos</span>
+                        <div class="campaign-info">
+                            <h4>Jornada de limpieza<br>del río Cauca</h4>
+                            <p>Unámonos para limpiar y proteger nuestro río.</p>
+                            <div class="campaign-details">
+                                <span><i class="ph ph-calendar-blank c-green"></i> 30 de julio, 2025</span>
+                                <span><i class="ph ph-users c-green"></i> 125 personas inscritas</span>
                             </div>
-                        </div>
-                        <div class="impact-item">
-                            <i class="ph-fill ph-drop c-blue"></i>
-                            <div>
-                                <strong>85%</strong>
-                                <span>Fiabilidad de Datos</span>
-                            </div>
+                            <button class="btn-green w-100 mt-10">Quiero participar</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Top Guardianes del Agua -->
-                <div class="box">
-                    <div class="box-header">
-                        <h2>Top Guardianes del Agua</h2>
-                        <a href="#" class="link-primary">Ranking completo</a>
-                    </div>
-                    <p class="subtitle" style="margin-top: -15px; margin-bottom: 15px;">Usuarios con más reportes validados</p>
+                <!-- Split: Top Guardianes & Logros -->
+                <div class="split-widgets mt-30">
                     
-                    <div class="ranking-list">
-                        <div class="ranking-item">
-                            <div class="rank-pos gold">1</div>
-                            <img src="https://ui-avatars.com/api/?name=Maria+Lopez&background=f8fafc" alt="Avatar">
-                            <div class="rank-info">
+                    <!-- Top Guardianes -->
+                    <div class="box widget-half">
+                        <div class="section-header">
+                            <h3 class="section-title">Top Guardianes</h3>
+                            <a href="#" class="link-success">Ver ranking</a>
+                        </div>
+                        <div class="ranking-list">
+                            <div class="ranking-item">
+                                <div class="rank-medal gold">1</div>
+                                <img src="https://ui-avatars.com/api/?name=Maria+L" alt="Avatar">
                                 <strong>María López</strong>
-                                <span>45 reportes validados</span>
+                                <span class="c-green">1,250 puntos</span>
                             </div>
-                            <div class="rank-score c-primary"><strong>1250</strong> pts</div>
-                        </div>
-                        <div class="ranking-item">
-                            <div class="rank-pos silver">2</div>
-                            <img src="https://ui-avatars.com/api/?name=Andres+V&background=f8fafc" alt="Avatar">
-                            <div class="rank-info">
+                            <div class="ranking-item">
+                                <div class="rank-medal silver">2</div>
+                                <img src="https://ui-avatars.com/api/?name=Andres+V" alt="Avatar">
                                 <strong>Andrés Valderrama</strong>
-                                <span>32 reportes validados</span>
+                                <span class="c-green">980 puntos</span>
                             </div>
-                            <div class="rank-score c-primary"><strong>980</strong> pts</div>
-                        </div>
-                        <div class="ranking-item">
-                            <div class="rank-pos bronze">3</div>
-                            <img src="https://ui-avatars.com/api/?name=Laura+F&background=f8fafc" alt="Avatar">
-                            <div class="rank-info">
+                            <div class="ranking-item">
+                                <div class="rank-medal bronze">3</div>
+                                <img src="https://ui-avatars.com/api/?name=Laura+F" alt="Avatar">
                                 <strong>Laura Fernández</strong>
-                                <span>28 reportes validados</span>
+                                <span class="c-green">860 puntos</span>
                             </div>
-                            <div class="rank-score c-primary"><strong>860</strong> pts</div>
+                            <div class="ranking-item">
+                                <div class="rank-medal normal">4</div>
+                                <img src="https://ui-avatars.com/api/?name=Carlos+D" alt="Avatar">
+                                <strong>Carlos Díaz</strong>
+                                <span class="c-green">720 puntos</span>
+                            </div>
+                            <div class="ranking-item">
+                                <div class="rank-medal normal">5</div>
+                                <img src="https://ui-avatars.com/api/?name=Sofia+R" alt="Avatar">
+                                <strong>Sofía Ramírez</strong>
+                                <span class="c-green">610 puntos</span>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- Logros de la comunidad (GRÁFICA 78%) -->
+                    <div class="box widget-half text-center">
+                        <h3 class="section-title mb-20">Logros de la comunidad</h3>
+                        
+                        <div class="circle-progress-large">
+                            <svg width="160" height="160">
+                                <circle cx="80" cy="80" r="70" class="bg-circle"></circle>
+                                <!-- 78% de 440 (circunferencia) = 343. Offset = 440 - 343 = 97 -->
+                                <circle cx="80" cy="80" r="70" class="progress-circle" style="stroke-dashoffset: 97;"></circle>
+                            </svg>
+                            <div class="circle-text">
+                                <h2 class="c-blue">78%</h2>
+                                <span>Meta anual</span>
+                            </div>
+                        </div>
+
+                        <div class="logros-text mt-20">
+                            <strong class="c-green">Meta: 2,000 acciones</strong>
+                            <span class="c-muted">Completadas: 1,560 acciones</span>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- Zonas Críticas Reportadas -->
-                <div class="box">
-                    <div class="box-header">
-                        <h2>Zonas Críticas (Reportadas)</h2>
-                    </div>
-                    <div class="critical-zones">
-                        <div class="zone-item">
-                            <div class="zone-name">
-                                <strong>Sector Industrial Sur</strong>
-                                <span>12 reportes activos</span>
-                            </div>
-                            <div class="zone-bar-bg"><div class="zone-bar-fill bg-danger" style="width: 85%;"></div></div>
-                        </div>
-                        <div class="zone-item">
-                            <div class="zone-name">
-                                <strong>Río Cauca (Puente)</strong>
-                                <span>8 reportes activos</span>
-                            </div>
-                            <div class="zone-bar-bg"><div class="zone-bar-fill bg-warning" style="width: 60%;"></div></div>
-                        </div>
-                        <div class="zone-item">
-                            <div class="zone-name">
-                                <strong>Quebrada Pubús</strong>
-                                <span>3 reportes activos</span>
-                            </div>
-                            <div class="zone-bar-bg"><div class="zone-bar-fill bg-primary" style="width: 25%;"></div></div>
-                        </div>
-                    </div>
-                </div>
+            </div>
+        </section>
 
+        <!-- 4 TARJETAS INFERIORES -->
+        <section class="bottom-cards fade-in-up delay-3 mt-30">
+            <div class="box b-card shimmer-card">
+                <div class="b-card-content">
+                    <h4>Reporta y protege</h4>
+                    <p>Informa sobre problemas ambientales en tu entorno.</p>
+                    <button class="btn-green btn-small">Reportar ahora</button>
+                </div>
+                <div class="b-card-icon"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="Icon"></div>
+            </div>
+
+            <div class="box b-card shimmer-card">
+                <div class="b-card-content">
+                    <h4>Aprende y comparte</h4>
+                    <p>Comparte conocimientos y experiencias.</p>
+                    <button class="btn-green btn-small">Ir al foro</button>
+                </div>
+                <div class="b-card-icon"><img src="https://cdn-icons-png.flaticon.com/512/3344/3344383.png" alt="Icon"></div>
+            </div>
+
+            <div class="box b-card shimmer-card">
+                <div class="b-card-content">
+                    <h4>Participa y transforma</h4>
+                    <p>Únete a campañas y actividades ambientales.</p>
+                    <button class="btn-green btn-small">Ver campañas</button>
+                </div>
+                <div class="b-card-icon"><img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Icon"></div>
+            </div>
+
+            <div class="box b-card shimmer-card">
+                <div class="b-card-content">
+                    <h4>Gana puntos y premios</h4>
+                    <p>Cada acción cuenta, cada punto te reconoce.</p>
+                    <button class="btn-green btn-small">Ver mis logros</button>
+                </div>
+                <div class="b-card-icon"><img src="https://cdn-icons-png.flaticon.com/512/3113/3113054.png" alt="Icon"></div>
             </div>
         </section>
 
     </main>
+
+    <!-- === BARRA DE ESTADO INFERIOR === -->
+    <footer class="bottom-status-bar fade-in-up delay-4">
+        <div class="status-item">
+            <i class="ph ph-cloud-sun"></i>
+            <div>
+                <strong>19°C</strong>
+                <span>Parc. nublado</span>
+            </div>
+        </div>
+        <div class="status-item">
+            <i class="ph ph-arrows-clockwise"></i>
+            <div>
+                <span class="text-muted">Última actualización:</span>
+                <strong class="c-green">Hace 2 minutos</strong>
+            </div>
+        </div>
+        <div class="status-item">
+            <i class="ph ph-wifi-high"></i>
+            <div>
+                <span class="text-muted">Red de sensores:</span>
+                <strong class="c-green flex-center gap-5">En línea <span class="dot-green"></span></strong>
+            </div>
+        </div>
+        <div class="status-item">
+            <i class="ph ph-calendar-blank"></i>
+            <div>
+                <span class="text-muted">Fecha y hora:</span>
+                <strong>22/07/2026 - 7:57 a. m.</strong>
+            </div>
+        </div>
+    </footer>
+
 </div>
 
-<!-- Script para Modo Oscuro -->
+<!-- Script para animar el círculo de progreso al cargar -->
 <script>
-    const darkToggle = document.getElementById('darkModeToggle');
-    darkToggle.addEventListener('click', () => {
-        document.documentElement.classList.toggle('dark-theme');
-        const icon = darkToggle.querySelector('i');
-        if(document.documentElement.classList.contains('dark-theme')){
-            icon.classList.replace('ph-moon', 'ph-sun');
-        } else {
-            icon.classList.replace('ph-sun', 'ph-moon');
+    setTimeout(() => {
+        const progressCircle = document.querySelector('.progress-circle');
+        if(progressCircle) {
+            progressCircle.style.strokeDashoffset = '97';
         }
-    });
+    }, 500);
 </script>
 
 </body>
